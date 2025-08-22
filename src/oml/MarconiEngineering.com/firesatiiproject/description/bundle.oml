@@ -1,0 +1,13 @@
+@dc:title "Example Description Bundle"
+@dc:creator "Example Company"
+@dc:rights "Copyright 2019, by Example Company"
+description bundle <http://MarconiEngineering.com/firesatiiproject/description/bundle#> as description-bundle {
+	
+	uses <http://purl.org/dc/elements/1.1/> as dc	
+
+	uses <http://MarconiEngineering.com/firesatiiproject/vocabulary/bundle#>
+	
+	includes <http://MarconiEngineering.com/firesatiiproject/description/description1#>
+
+}
+
