@@ -5,7 +5,7 @@ vocabulary bundle <http://MarconiEngineering.com/firesatiiproject/vocabulary/bun
 		
 	includes <http://purl.org/dc/elements/1.1/> as dc	
 
-	includes <http://MarconiEngineering.com/firesatiiproject/vocabulary/vocabulary1#>
+	includes <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc#>
 
 }
 

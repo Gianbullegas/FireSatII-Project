@@ -1,0 +1,397 @@
+@dc:title "FireSat II Project Consolidated Description (v2)"
+@dc:creator "MarconiEngineering"
+@dc:rights "Copyright 2025, MarconiEngineering.com. All rights reserved."
+@dc:description "This is the consolidated description for the FireSat II project, a constellation of small satellites for wildfire monitoring. This version is updated with software components and enhanced project management details like risk and V&V."
+description <http://MarconiEngineering.com/firesatiiproject/description/FireSatIIProjectDes#> as firesatii {
+
+    // ---------------------------------------------------------------------------------
+    // Imports
+    // ---------------------------------------------------------------------------------
+
+    uses <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc#> as project
+    uses <http://imce.jpl.nasa.gov/foundation/base#> as base
+    uses <http://imce.jpl.nasa.gov/foundation/mission#> as mission
+    uses <http://imce.jpl.nasa.gov/foundation/analysis#> as analysis
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <http://www.w3.org/2001/XMLSchema#> as xsd
+
+    // ---------------------------------------------------------------------------------
+    // Section 1: Organizations, Stakeholders, and People
+    // ---------------------------------------------------------------------------------
+
+    instance NOAA : project:Organization [
+        base:hasIdentifier "ORG-01"
+        base:hasCanonicalName "National Oceanic and Atmospheric Administration"
+    ]
+
+    instance AeroFireDynamics : project:Organization [
+        base:hasIdentifier "ORG-02"
+        base:hasCanonicalName "AeroFire Dynamics"
+    ]
+
+    // --- CHANGE: Using mission vocabulary for Stakeholders and Concerns ---
+    instance US_ForestService : mission:Stakeholder [
+        base:hasIdentifier "STK-01"
+        base:hasCanonicalName "U.S. Forest Service"
+    ]
+
+    instance ClimateConsortium : mission:Stakeholder [
+        base:hasIdentifier "STK-02"
+        base:hasCanonicalName "International Climate Consortium"
+    ]
+
+    instance AliceWilliams : project:Person [
+        base:hasIdentifier "PERSON-01"
+        base:hasCanonicalName "Alice Williams"
+    ]
+
+    instance BobChen : project:Person [
+        base:hasIdentifier "PERSON-02"
+        base:hasCanonicalName "Bob Chen"
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Section 2: Roles
+    // ---------------------------------------------------------------------------------
+
+    instance ProgramManagerRole : project:Role [
+        base:hasIdentifier "ROLE-PM"
+        base:hasCanonicalName "Program Manager"
+    ]
+
+    instance ChiefEngineerRole : project:Role [
+        base:hasIdentifier "ROLE-CE"
+        base:hasCanonicalName "Chief Engineer"
+    ]
+
+    instance PayloadSystemsEngineerRole : project:Role [
+        base:hasIdentifier "ROLE-PSE"
+        base:hasCanonicalName "Payload Systems Engineer"
+    ]
+    
+    instance CDR_ReviewBoardRole : project:Role [
+        base:hasIdentifier "ROLE-CDR-BOARD"
+        base:hasCanonicalName "Critical Design Review Board"
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Section 3: Project Hierarchy and Authority
+    // ---------------------------------------------------------------------------------
+
+    instance EarthObservationProgram : project:Program [
+        base:hasIdentifier "PGM-EOP"
+        base:hasCanonicalName "Earth Observation Program"
+    ]
+
+    instance FireSatII_Project : project:Project [
+        base:hasIdentifier "PROJ-FSII"
+        base:hasCanonicalName "FireSat II Constellation Project"
+    ]
+
+    instance WBS_SatelliteBusDev : project:WorkPackage [
+        base:hasIdentifier "WBS-2.0"
+        base:hasCanonicalName "Satellite Bus Development"
+        project:hasCost "15000000"^^xsd:decimal
+    ]
+    
+    instance WBS_SolarArrayMfg : project:WorkPackage [
+        base:hasIdentifier "WBS-3.1"
+        base:hasCanonicalName "Solar Array Manufacturing"
+        project:hasCost "2500000"^^xsd:decimal
+    ]
+    
+    instance WBS_SolarArrayProcurement : project:WorkPackage [
+        base:hasIdentifier "WBS-3.2"
+        base:hasCanonicalName "Solar Array Procurement"
+        project:hasCost "1800000"^^xsd:decimal
+    ]
+
+    instance WBS_FlightSoftwareDev : project:WorkPackage [
+        base:hasIdentifier "WBS-4.0"
+        base:hasCanonicalName "Flight Software Development"
+        project:hasCost "5000000"^^xsd:decimal
+    ]
+
+    instance WBS_GroundSoftwareDev : project:WorkPackage [
+        base:hasIdentifier "WBS-5.0"
+        base:hasCanonicalName "Ground Software Development"
+        project:hasCost "3000000"^^xsd:decimal
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Section 4: Concerns, Policies, and States
+    // ---------------------------------------------------------------------------------
+    
+    instance MinimizeDetectionLatency : mission:Concern [
+        base:hasIdentifier "CONCERN-01"
+        base:hasCanonicalName "Minimize Wildfire Detection Latency"
+    ]
+
+    instance EnsureDataContinuity : mission:Concern [
+        base:hasIdentifier "CONCERN-03"
+        base:hasCanonicalName "Ensure Long-Term Data Continuity"
+    ]
+
+    instance EngineeringProcessPolicy : project:Policy [
+        base:hasIdentifier "POLICY-ENG-001"
+        base:hasCanonicalName "AeroFire-STD-1001: Standard Engineering Process"
+    ]
+    
+    instance State_PrototypeReady : project:DevelopmentState [
+        base:hasIdentifier "STATE-PROTO"
+        base:hasCanonicalName "Prototype Ready for Testing"
+    ]
+
+    instance State_Operational : project:DevelopmentState [
+        base:hasIdentifier "STATE-OP"
+        base:hasCanonicalName "Operational"
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Section 5: Processes and V&V Activities
+    // ---------------------------------------------------------------------------------
+
+    instance ConductCDR : project:Process [
+        base:hasIdentifier "PROC-CDR"
+        base:hasCanonicalName "Conduct Critical Design Review"
+    ]
+    
+    instance VerifyInterfaceCompliance : project:Process [
+        base:hasIdentifier "PROC-VERIFY-ICD"
+        base:hasCanonicalName "Verify Interface Compliance"
+    ]
+    
+    instance FabricateFlightHardware : project:Process [
+        base:hasIdentifier "PROC-FAB-HW"
+        base:hasCanonicalName "Fabricate Flight Hardware"
+    ]
+
+    instance FDS_Process : project:Process [
+        base:hasIdentifier "PROC-FDS"
+        base:hasCanonicalName "Flight Dynamics Orbit Determination"
+    ]
+
+    instance MOPs_Process : project:Process [
+        base:hasIdentifier "PROC-MOPS"
+        base:hasCanonicalName "Mission Operations Planning"
+    ]
+
+    instance DevelopAttitudeControlModule : project:Process [
+        base:hasIdentifier "PROC-FSW-ACS"
+        base:hasCanonicalName "Develop Attitude Control Module"
+    ]
+
+    instance VerifyLatencyRequirement : project:VerificationActivity [
+        base:hasIdentifier "VNV-01"
+        base:hasCanonicalName "End-to-End Latency Test"
+    ]
+
+    instance ExecuteCDR : project:Activity [
+        base:hasIdentifier "ACT-CDR-01"
+        base:hasCanonicalName "Execute Critical Design Review"
+        project:startDate "2026-06-01T09:00:00Z"^^xsd:dateTime
+        project:endDate "2026-06-05T17:00:00Z"^^xsd:dateTime
+        project:realizes ConductCDR
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Section 6: Components, Products, and Deliverables
+    // ---------------------------------------------------------------------------------
+
+    instance FireSatII_Satellite : mission:Component, project:DevelopedElement, project:RealizedElement [
+        base:hasIdentifier "COMP-SAT"
+        base:hasCanonicalName "FireSat II Satellite"
+    ]
+
+    instance ThermalImagingPayload : mission:Component, project:DevelopedElement, project:SuppliedElement [
+        base:hasIdentifier "COMP-PAYLOAD"
+        base:hasCanonicalName "Thermal Imaging Payload"
+    ]
+
+    instance SolarArrayAssembly : mission:Component, project:SuppliedElement [
+        base:hasIdentifier "COMP-SOLAR"
+        base:hasCanonicalName "Deployable Solar Array Assembly"
+    ]
+
+    instance FlightSoftware : mission:Component, project:DevelopedElement, project:SuppliedElement [
+        base:hasIdentifier "COMP-FSW"
+        base:hasCanonicalName "FireSat II Flight Software"
+    ]
+
+    instance GroundControlSoftware : mission:Component, project:DevelopedElement, project:SuppliedElement [
+        base:hasIdentifier "COMP-GCS"
+        base:hasCanonicalName "FireSat II Ground Control Software"
+    ]
+
+    instance CleanRoomFacility : project:Facility [
+        base:hasIdentifier "FAC-01"
+        base:hasCanonicalName "Class 10,000 Clean Room Assembly Facility"
+    ]
+
+    instance ProjectExecutionPlan_v1 : project:Product [
+        base:hasIdentifier "PROD-PEP-V1"
+        base:hasCanonicalName "FireSat II Project Execution Plan v1.0"
+        project:hasDueDate "2025-10-31T23:59:59Z"^^xsd:dateTime
+        project:version "1.0"
+    ]
+
+    instance ProjectExecutionPlan_v2 : project:Product [
+        base:hasIdentifier "PROD-PEP-V2"
+        base:hasCanonicalName "FireSat II Project Execution Plan v2.0"
+        project:hasDueDate "2026-01-15T23:59:59Z"^^xsd:dateTime
+        project:version "2.0"
+    ]
+    
+    instance CDR_Package : project:Product [
+        base:hasIdentifier "PROD-CDR"
+        base:hasCanonicalName "Critical Design Review Package"
+        project:version "1.0"
+    ]
+
+    instance Payload_ICD : project:Product [
+        base:hasIdentifier "DOC-ICD-001"
+        base:hasCanonicalName "Thermal Imaging Payload Interface Control Document"
+        project:version "1.2"
+    ]
+
+    instance OrbitReport : project:Deliverable, project:Product [
+        base:hasIdentifier "DELIV-ODR"
+        base:hasCanonicalName "Weekly Orbit Determination Report"
+        project:version "1.0"
+    ]
+
+    instance FSW_Architecture_Doc : project:Product [
+        base:hasIdentifier "DOC-FSW-ARCH"
+        base:hasCanonicalName "Flight Software Architecture Document"
+        project:version "0.9-draft"
+    ]
+
+    instance LatencyRequirement : mission:Requirement [
+        base:hasIdentifier "REQ-001"
+        base:hasCanonicalName "Wildfire Detection Latency Requirement"
+        base:hasDescription "The system shall be capable of delivering a wildfire alert to the ground segment within 5 minutes of detection."
+    ]
+
+    instance CDR_Baseline : project:Baseline [
+        base:hasIdentifier "BL-CDR"
+        base:hasCanonicalName "CDR Baseline"
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Section 7: Risk and Mitigation
+    // ---------------------------------------------------------------------------------
+    
+    instance ProcurementDelayRisk : project:Risk [
+        base:hasIdentifier "RISK-01"
+        base:hasCanonicalName "Solar Panel Procurement Delay"
+        base:hasDescription "Long-lead time for custom solar panels poses a schedule risk."
+    ]
+
+    instance SecondarySupplierMitigation : project:Mitigation [
+        base:hasIdentifier "MIT-01"
+        base:hasCanonicalName "Secure Secondary Supplier"
+        base:hasDescription "Identify and vet a backup supplier for solar panels to mitigate single-source dependency."
+    ]
+
+    instance LaunchPadUnavailabilityRisk : project:Risk [
+        base:hasIdentifier "RISK-02"
+        base:hasCanonicalName "Launch Pad Unavailability"
+        base:hasDescription "Potential for launch pad to be unavailable due to weather or other launch traffic."
+    ]
+    
+    // ---------------------------------------------------------------------------------
+    // Section 8: Interchange Points and Interchanges (NEW)
+    // ---------------------------------------------------------------------------------
+
+    instance OrbitDataHandover : project:Interchange [
+        base:hasIdentifier "ICH-01"
+        base:hasCanonicalName "Orbit Data Handover"
+    ]
+
+    instance FDS_Report_Out : project:InterchangePoint [
+        base:hasIdentifier "ICP-01"
+        base:hasCanonicalName "FDS Report Output Point"
+    ]
+
+    instance MOPs_Report_In : project:InterchangePoint [
+        base:hasIdentifier "ICP-02"
+        base:hasCanonicalName "MOPS Report Input Point"
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Section 9: Relationships and Assertions
+    // ---------------------------------------------------------------------------------
+
+    // --- Authorization and Responsibility ---
+    ref instance NOAA [ project:hasResponsibilityFor EarthObservationProgram ]
+    ref instance EarthObservationProgram [ project:authorizes FireSatII_Project ]
+    ref instance AeroFireDynamics [ project:hasResponsibilityFor FireSatII_Project ]
+    ref instance FireSatII_Project [ 
+        project:authorizes WBS_SatelliteBusDev, WBS_SolarArrayMfg, WBS_SolarArrayProcurement, WBS_FlightSoftwareDev, WBS_GroundSoftwareDev
+    ]
+    
+    // --- People, Roles, and Delegation ---
+    ref instance AliceWilliams [ project:belongsTo AeroFireDynamics project:hasRole ProgramManagerRole ]
+    ref instance BobChen [ project:belongsTo AeroFireDynamics project:hasRole ChiefEngineerRole, CDR_ReviewBoardRole ]
+    ref instance ChiefEngineerRole [ 
+        project:delegatesTo PayloadSystemsEngineerRole
+        project:hasAssignment ConductCDR
+    ]
+    ref instance ExecuteCDR [ project:isAssignedTo ChiefEngineerRole ]
+
+    // --- Stakeholders and Concerns ---
+    ref instance US_ForestService [ mission:represents MinimizeDetectionLatency ]
+    ref instance ClimateConsortium [ mission:represents EnsureDataContinuity ]
+
+    // --- Policies and Bindings ---
+    ref instance EngineeringProcessPolicy [ project:binds ProjectExecutionPlan_v1 ]
+
+    // --- Realization and Supply ---
+    ref instance WBS_SolarArrayMfg [ 
+        project:realizes FabricateFlightHardware, SolarArrayAssembly
+    ]
+    ref instance WBS_SolarArrayProcurement [ project:supplies SolarArrayAssembly ]
+    ref instance WBS_FlightSoftwareDev [
+        project:realizes DevelopAttitudeControlModule;
+        project:supplies FlightSoftware
+    ]
+    
+    // --- Processes and Development States ---
+    ref instance ConductCDR [ project:invokes VerifyInterfaceCompliance ]
+    ref instance ThermalImagingPayload [ project:manifests State_PrototypeReady ]
+    ref instance CleanRoomFacility [ project:manifests State_Operational ]
+    
+    // --- Documentation and Deliverables ---
+    ref instance Payload_ICD [ project:describes ThermalImagingPayload ]
+    ref instance FSW_Architecture_Doc [ project:describes FlightSoftware ]
+    ref instance CDR_Package [ project:isPreparedBy ChiefEngineerRole; project:isApprovedBy CDR_ReviewBoardRole ]
+    ref instance ProjectExecutionPlan_v2 [ project:revises ProjectExecutionPlan_v1 ]
+    
+    // --- Baselines ---
+    ref instance CDR_Baseline [
+        base:aggregates CDR_Package, Payload_ICD, FSW_Architecture_Doc, FireSatII_Satellite
+    ]
+
+    // --- Interchange Assertions ---
+    ref instance OrbitDataHandover [
+        project:involves FDS_Process, MOPs_Process
+    ]
+    ref instance FDS_Process [
+        project:interchangesThrough FDS_Report_Out
+    ]
+    ref instance FDS_Report_Out [
+        project:delivers OrbitReport
+    ]
+    ref instance MOPs_Process [
+        project:interchangesThrough MOPs_Report_In
+    ]
+    ref instance MOPs_Report_In [
+        project:receives OrbitReport
+    ]
+
+    // --- Risk and V&V Assertions ---
+    ref instance ProcurementDelayRisk [ project:affects WBS_SolarArrayProcurement ]
+    ref instance SecondarySupplierMitigation [ project:mitigates ProcurementDelayRisk ]
+    ref instance VerifyLatencyRequirement [ project:verifies LatencyRequirement ]
+    ref instance LaunchPadUnavailabilityRisk [ project:affects ConductCDR ]
+}

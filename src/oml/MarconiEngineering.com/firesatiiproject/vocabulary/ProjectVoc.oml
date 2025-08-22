@@ -1,0 +1,374 @@
+@dc:title "IKCE Foundation: Project"
+@dc:creator "MarconiEngineering"
+@dc:rights "Copyright 2025, MarconiEngineering.com. All rights reserved."
+@dc:description "The Project vocabulary, part of the IKCE Foundation, defines concepts and properties for describing a project in terms of its stakeholders, concerns, work breakdown, and deliverables. It provides a basis for specialization by domain experts."
+vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc#> as project {
+
+    // ---------------------------------------------------------------------------------
+    // Imports
+    // ---------------------------------------------------------------------------------
+
+    extends <http://purl.org/dc/elements/1.1/> as dc
+    extends <http://www.w3.org/2001/XMLSchema#> as xsd
+    extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+    extends <http://imce.jpl.nasa.gov/foundation/base#> as base
+    extends <http://imce.jpl.nasa.gov/foundation/mission#> as mission
+    extends <http://imce.jpl.nasa.gov/foundation/analysis#> as analysis
+
+    // ---------------------------------------------------------------------------------
+    // Aspects
+    // ---------------------------------------------------------------------------------
+
+    @rdfs:label "Assigned Element"
+    aspect AssignedElement
+
+    @rdfs:label "Bound Element"
+    aspect BoundElement
+
+    @rdfs:label "Developed Element"
+    aspect DevelopedElement < analysis:CharacterizedElement
+
+    @rdfs:label "Realized Element"
+    aspect RealizedElement
+
+    @rdfs:label "Supplied Element"
+    aspect SuppliedElement
+
+    // ---------------------------------------------------------------------------------
+    // Concepts
+    // ---------------------------------------------------------------------------------
+
+    @rdfs:label "Authority"
+    concept Authority
+
+    @rdfs:label "Deliverable"
+    concept Deliverable < base:IdentifiedElement
+
+    @rdfs:label "Development State"
+    concept DevelopmentState < analysis:Characterization, Deliverable [
+        restricts all analysis:characterizes to DevelopedElement
+    ]
+
+    @rdfs:label "Facility"
+    concept Facility < base:IdentifiedElement, DevelopedElement
+
+    @rdfs:label "Interchange"
+    concept Interchange < base:IdentifiedElement
+
+    @rdfs:label "Interchange Point"
+    concept InterchangePoint < base:IdentifiedElement
+
+    @rdfs:label "Organization"
+    concept Organization < base:IdentifiedElement
+
+    @rdfs:label "Person"
+    concept Person < base:IdentifiedElement
+
+    @rdfs:label "Policy"
+    concept Policy < base:IdentifiedElement
+
+    @rdfs:label "Process"
+    concept Process < base:IdentifiedElement, AssignedElement, RealizedElement
+
+    @rdfs:label "Product"
+    concept Product < Deliverable, base:AggregatedElement, base:IdentifiedElement, DevelopedElement, SuppliedElement, BoundElement [
+        restricts all base:aggregates to Product
+        restricts all base:isAggregatedIn to Product
+    ]
+
+    @rdfs:label "Program"
+    concept Program < Authority [
+        restricts all authorizes to Project
+    ]
+
+    @rdfs:label "Project"
+    concept Project < Authority, RealizedElement [
+        restricts all authorizes to WorkPackage
+        restricts all isAuthorizedBy to Program
+        restricts all supplies to mission:Mission
+    ]
+
+    @rdfs:label "Role"
+    concept Role < base:IdentifiedElement
+
+    @rdfs:label "Work Package"
+    concept WorkPackage < base:Package, Authority, RealizedElement [
+        restricts all authorizes to WorkPackage
+        restricts all supplies to mission:Component
+    ]
+
+    @rdfs:label "Risk"
+    concept Risk < base:IdentifiedElement
+
+    @rdfs:label "Mitigation"
+    concept Mitigation < base:IdentifiedElement
+
+    @rdfs:label "Verification Activity"
+    concept VerificationActivity < Process
+
+    @rdfs:label "Baseline"
+    concept Baseline < base:AggregatedElement [
+        restricts all base:aggregates to Product, mission:Component
+    ]
+
+    @rdfs:label "Activity"
+    concept Activity < RealizedElement, AssignedElement [
+        restricts all realizes to Process
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Relation Entities
+    // ---------------------------------------------------------------------------------
+
+    relation entity Approves < HasAssignment [
+        from Role
+        to Product
+        forward approves
+        reverse isApprovedBy
+        asymmetric irreflexive
+    ] 
+
+    relation entity Authorizes [
+        from Authority
+        to Authority
+        forward authorizes
+        reverse isAuthorizedBy
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity BelongsTo [
+        from Person
+        to Organization
+        forward belongsTo
+        reverse isMemberOf
+    ]
+
+    relation entity Binds [
+        from Policy
+        to BoundElement
+        forward binds
+        reverse isBoundBy
+        asymmetric irreflexive
+    ]
+
+    relation entity Concurs < HasAssignment [
+        from Role
+        to Product
+        forward concurs
+        reverse isConcurredBy
+        asymmetric irreflexive
+    ] 
+
+    relation entity DelegatesTo [
+        from Role
+        to Role
+        forward delegatesTo
+        reverse isDelegateOf
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity Delivers [
+        from InterchangePoint
+        to Deliverable
+        forward delivers
+        reverse isDeliveredBy
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity Describes [
+        from Product
+        to DevelopedElement
+        forward describes
+        reverse isDescribedBy
+        asymmetric irreflexive
+    ]
+
+    relation entity Executes [
+        from Authority
+        to Process
+        forward executes
+        reverse isExecutedBy
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity HasAssignment [
+        from Role
+        to AssignedElement
+        forward hasAssignment
+        reverse isAssignedTo
+        asymmetric irreflexive
+    ]
+
+    relation entity HasResponsibilityFor [
+        from Organization
+        to Authority
+        forward hasResponsibilityFor
+        reverse isResponsibilityOf
+        inverse functional
+    ]
+
+    relation entity HasRole [
+        from Person
+        to Role
+        forward hasRole
+        reverse isRoleOf
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity InterchangesThrough [
+        from Process
+        to InterchangePoint
+        forward interchangesThrough
+        reverse isInterchangePointFor
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity Invokes [
+        from Process
+        to Process
+        forward invokes
+        reverse isInvokedBy
+        irreflexive
+    ]
+
+    relation entity Involves [
+        from Interchange
+        to Process
+        forward involves
+        reverse isInvolvedIn
+        asymmetric irreflexive
+    ]
+
+    relation entity Manifests [
+        from DevelopedElement
+        to DevelopmentState
+        forward manifests
+        reverse isManifestedBy
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity Prepares < HasAssignment [
+        from Role
+        to Product
+        forward prepares
+        reverse isPreparedBy
+        asymmetric irreflexive
+    ] 
+
+    relation entity Produces [
+        from Authority
+        to Product
+        forward produces
+        reverse isProducedBy
+        inverse functional asymmetric irreflexive
+    ]
+
+    relation entity Realizes [
+        from RealizedElement
+        to RealizedElement
+        forward realizes
+        reverse isRealizedBy
+        asymmetric irreflexive
+    ]
+
+    relation entity Receives < HasAssignment [
+        from InterchangePoint
+        to Deliverable
+        forward receives
+        reverse isReceivedBy
+        asymmetric irreflexive
+    ] 
+
+    relation entity Supplies [
+        from Authority
+        to SuppliedElement
+        forward supplies
+        reverse isSuppliedBy
+        inverse functional asymmetric irreflexive
+    ]
+
+    @rdfs:label "Affects"
+    relation entity Affects [
+        from Risk
+        to WorkPackage, mission:Component, Process, Deliverable
+        forward affects
+        reverse isAffectedBy
+        asymmetric irreflexive
+    ]
+
+    @rdfs:label "Mitigates"
+    relation entity Mitigates [
+        from Mitigation
+        to Risk
+        forward mitigates
+        reverse isMitigatedBy
+        asymmetric irreflexive
+    ]
+
+    @rdfs:label "Verifies"
+    relation entity Verifies [
+        from VerificationActivity
+        to mission:Requirement
+        forward verifies
+        reverse isVerifiedBy
+        asymmetric irreflexive
+    ]
+
+    @rdfs:label "Revises"
+    relation entity Revises [
+        from Product
+        to Product
+        forward revises
+        reverse isRevisedBy
+        asymmetric irreflexive
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Scalar Properties
+    // ---------------------------------------------------------------------------------
+
+    @rdfs:label "has cost"
+    scalar property hasCost [
+        domain WorkPackage
+        range xsd:decimal
+        functional
+    ]
+
+    @rdfs:label "has due date"
+    scalar property hasDueDate [
+        domain Deliverable
+        range xsd:dateTime
+        functional
+    ]
+
+    @rdfs:label "version"
+    scalar property version [
+        domain Product
+        range xsd:string
+        functional
+    ]
+
+    @rdfs:label "start date"
+    scalar property startDate [
+        domain Activity
+        range xsd:dateTime
+        functional
+    ]
+
+    @rdfs:label "end date"
+    scalar property endDate [
+        domain Activity
+        range xsd:dateTime
+        functional
+    ]
+
+    // ---------------------------------------------------------------------------------
+    // Cross-Vocabulary References
+    // ---------------------------------------------------------------------------------
+
+    ref concept mission:Component < DevelopedElement, RealizedElement, SuppliedElement
+    ref concept mission:Function < RealizedElement
+    ref concept mission:Interface < DevelopedElement, RealizedElement
+    ref concept mission:Junction < DevelopedElement, RealizedElement
+    ref concept mission:Mission < RealizedElement, SuppliedElement
+}

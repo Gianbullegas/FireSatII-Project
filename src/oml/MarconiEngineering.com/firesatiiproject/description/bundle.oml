@@ -7,7 +7,7 @@ description bundle <http://MarconiEngineering.com/firesatiiproject/description/b
 
 	uses <http://MarconiEngineering.com/firesatiiproject/vocabulary/bundle#>
 	
-	includes <http://MarconiEngineering.com/firesatiiproject/description/description1#>
+	includes <http://MarconiEngineering.com/firesatiiproject/description/FireSatIIProjectDes#>
 
 }
 
