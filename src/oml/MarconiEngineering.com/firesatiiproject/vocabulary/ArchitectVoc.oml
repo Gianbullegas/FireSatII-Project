@@ -1,0 +1,328 @@
+@dc:title "IKCE Foundation: Architecture"
+@dc:creator "MarconiEngineering"
+@dc:rights "Copyright 2025, MarconiEngineering.com. All rights reserved."
+@dc:description "The Architecture Vocabulary ..."
+
+vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ArchitectVoc#> as architecture {
+
+	extends <http://purl.org/dc/elements/1.1/> as dc
+
+	extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+
+	extends <http://www.w3.org/2001/XMLSchema#> as xsd
+
+	extends  <http://MarconiEngineering.com/firesatiiproject/vocabulary/BaseVoc#> as base
+
+	// extends <http://bipm.org/jcgm/vim4#> as vim4
+	// uses <http://iso.org/iso-80000-4.1#> as iso-80000-4.1
+
+	// extends <http://Leonardo.com/LPM-OW/IKCE-foundation/vocabulary/mission#> as mission
+	
+	@rdfs:label "Performing Element"
+	@dc:description "[=PerformingElement=] is the domain of [=performs=].
+	Any concept that [=performs=] a [=Function=] should specialize [=PerformingElement=]."
+	aspect PerformingElement
+
+	@rdfs:label "Presenting Element"
+	@dc:description "[=PresentingElement=] is the domain of [=presents=].
+	Any concept that [=presents=] an [=Interface=] should specialize [=PresentingElement=]."
+	aspect PresentingElement
+
+	@rdfs:label "Traversing Element"
+	@dc:description "[=TraversingElement=] is the domain of [=traverses=].
+	Any concept that [=traverses=] an [=Interface=] should specialize [=TraversingElement=]."
+	@rdfs:label "Traversing Element"
+	aspect TraversingElement
+
+	@rdfs:label "Component"
+	@dc:description "<para>A [=Component=] is a designed entity that exists to 
+	perform a [=Function=]. Example [=Component=]s
+	include launch vehicle, spacecraft, telecommunication subsystem, flight software, attitude control software, and mission operations team."
+	concept Component < base:AggregatedElement, base:ContainedElement, base:Container, base:IdentifiedElement, PresentingElement, PerformingElement [
+		restricts all base:aggregates to Component
+		// restricts all base:isAggregatedIn to Component
+		restricts all base:contains to Component
+		restricts all base:isContainedIn to Component
+	]
+
+	// @rdfs:comment "The class of magnitudes in kilograms for mass quantities on components"
+	// concept MassMagnitude < vim4:InherentUnitaryQuantityValue [
+	// 	restricts all vim4:characterizes to Component
+	// 	restricts vim4:instantiates to iso-80000-4.1:mass
+	// 	restricts vim4:unit to iso-80000-4.1:kilogram
+	// ]
+
+	@rdfs:label "Environment"
+	@dc:description "An [=Environment=] represents a set of conditions under which a [=Component=] [=performs=]
+	some [=Function=]. Example environments include tbd."
+	concept Environment < base:AggregatedElement, base:IdentifiedElement [
+		restricts all base:isAggregatedIn to Environment
+		restricts all base:aggregates to Environment
+	]
+
+	@rdfs:label "Flow"
+	@dc:description "A [=Flow=] is a non-discrete transfer of substance or energy between [=Component=]s. <em>Non-discrete</em> implies 
+	that the substance or energy has no natural boundaries. Examples of [=Flow=] include electric  current, propellant, and heat."
+	concept Flow < base:ContainedElement, base:Container, base:IdentifiedElement, TraversingElement [
+		restricts all base:isContainedIn to Flow
+		restricts all base:contains to Flow
+	]
+
+	@rdfs:label "Function"
+	@dc:description "A [=Function=] is a purpose for which a [=PerformingElement=] is included in a designed system."
+	concept Function < base:IdentifiedElement
+	
+	@rdfs:label "Source"
+	@dc:description ""
+	scalar property Source [ domain Function range xsd:string ]
+	
+	@rdfs:label "Destination"
+	@dc:description ""
+	scalar property Destination [ domain Function range xsd:string ]
+	
+	@rdfs:label "Pre-Condition"
+	@dc:description ""
+	scalar property Pre-Condition [ domain Function range xsd:string ]
+	
+	@rdfs:label "Post-Condition"
+	@dc:description ""
+	scalar property Post-Condition [ domain Function range xsd:string ]
+	
+
+	@rdfs:label "Interface"
+	@dc:description "An [=Interface=] represents a set of mechanical, electrical, signal, or other features that describe some aspect
+	of a [=PresentingElement=]'s connection to or interaction with another [=PresentingElement=]."
+	concept Interface < base:IdentifiedElement, PresentingElement
+
+	@rdfs:label "Item"
+	@dc:description "An [=Item=] is a discrete unit of material or information exchanged between two [=PresentingElement=]s."
+	concept Item < base:ContainedElement, base:Container, base:IdentifiedElement, TraversingElement [
+		restricts all base:isContainedIn to Item
+		restricts all base:contains to Item
+	]
+
+	@rdfs:label "Junction"
+	@dc:description "An [=Junction=] represents a set of mechanical, electrical, signal, or other properties that are common to a set of mutually connected [=Interface=]s."
+	concept Junction < base:ContainedElement, base:Container, base:IdentifiedElement [
+		restricts all base:isContainedIn to Junction
+		restricts all base:contains to Junction
+	]
+
+	@rdfs:label "Material Item"
+	@dc:description "A [=MaterialItem=] is a discrete unit of material exchanged between two [=Function=]s. Example [=MaterialItem=]s include rock hammer and soil sample."
+	concept MaterialItem < Item [
+		restricts all base:contains to MaterialItem
+		restricts all base:isContainedIn to MaterialItem
+	]
+
+	@rdfs:label "Message"
+	@dc:description "A [=Message=] is a discrete unit of information exchanged between two [=Function=]s. Example [=Message=]s include command, command response, and file contents."
+	concept Message < Item [
+		restricts all base:contains to Message
+		restricts all base:isContainedIn to Message
+	]
+
+//	@rdfs:label "Product"
+//	@dc:description "A [=Product=] is a tangible artifact that results from achievement of mission objectives."
+//	concept Product < base:AggregatedElement, base:IdentifiedElement [
+//		restricts all base:isAggregatedIn to Product
+//		restricts all base:aggregates to Product
+//	]
+
+
+	@rdfs:label "Induces"
+	@dc:description "A [=Component=] [=induces=] zero or more [=Environment=]s."
+	relation entity Induces [
+		from Component
+		to Environment
+		@rdfs:label "induces"
+		forward induces
+		@rdfs:label "is induced by"
+		reverse isInducedBy
+		asymmetric
+		irreflexive
+	]
+
+	@rdfs:label "Influences"
+	@dc:description "An [=Environment=] [=influences=] zero or more [=Component=]s."
+	relation entity Influences [
+		from Environment
+		to Component
+		@rdfs:label "influences"
+		forward influences
+		@rdfs:label "is influenced by"
+		reverse isInfluencedBy
+		asymmetric
+		irreflexive
+	]
+
+	@rdfs:label "Invokes"
+	@dc:description "A [=Function=] [=invokes=] zero or more [=Function=]s."
+	relation entity Invokes [
+		from Function
+		to Function
+		@rdfs:label "invokes"
+		forward invokes
+		@rdfs:label "is invoked by"
+		reverse isInvokedBy
+	]
+
+	@rdfs:label "Traverses"
+	@dc:description "A [=TraversingElement=] [=traverses=] zero or more [=Junction=]s."
+	relation entity Traverses [
+		from TraversingElement
+		to Junction
+		@rdfs:label "traverses"
+		forward traverses
+		@rdfs:label "is traversed by"
+		reverse isTraversedBy
+		asymmetric
+		irreflexive
+	]
+
+	@rdfs:label "Joins"
+	@dc:description "A [=Junction=] [=joins=] zero or more [=Interface=]s."
+	relation entity Joins [
+		from Junction
+		to Interface
+		@rdfs:label "joins"
+		forward joins
+		@rdfs:label "is joined in"
+		reverse isJoinedIn
+		asymmetric
+		irreflexive
+	]
+
+//	@rdfs:label "Joins1"
+//	@dc:description "[=joins1=] and [=joins2=] are distinguishable specializations of
+//	[=joins=]. These specializations are employed to indicate distinct ends of a
+//	[=Junction=]."
+//	relation entity Joins1 [
+//		from Junction
+//		to Interface
+//		@rdfs:label "joins1"
+//		forward joins1
+//		@rdfs:label "is joined in1"
+//		reverse isJoinedIn1
+//		asymmetric
+//		irreflexive
+//	] < Joins
+//
+//	@rdfs:label "Joins2"
+//	@dc:description "[=joins1=] and [=joins2=] are distinguishable specializations of
+//	[=joins=]. These specializations are employed to indicate distinct ends of a
+//	[=Junction=]."
+//	relation entity Joins2 [
+//		from Junction
+//		to Interface
+//		@rdfs:label "joins2"
+//		forward joins2
+//		@rdfs:label "is joined in2"
+//		reverse isJoinedIn2
+//		asymmetric
+//		irreflexive
+//	] < Joins
+
+	@rdfs:label "Performs"
+	@dc:description "A [=PerformingElement=] [=performs=] zero or more [=Function=]s."
+	relation entity Performs [
+		from PerformingElement
+		to Function
+		@rdfs:label "performs"
+		forward performs
+		@rdfs:label "is performed by"
+		reverse isPerformedBy
+		inverse functional
+		asymmetric
+		irreflexive
+	]  
+
+	@rdfs:label "Presents"
+	@dc:description "A [=PresentingElement=] [=presents=] zero or more [=Interface=]s."
+	relation entity Presents [
+		from PresentingElement
+		to Interface
+		@rdfs:label "presents"
+		forward presents
+		@rdfs:label "is presented by"
+		reverse isPresentedBy
+		inverse functional
+		asymmetric
+		irreflexive
+	]
+	
+//	@rdfs:label "Produces"
+//	@dc:description "A [=PerformingElement=] [=produces=] zero or more [=Product=]s."
+//	relation entity Produces [
+//		from PerformingElement
+//		to Product
+//		@rdfs:label "produces"
+//		forward produces
+//		@rdfs:label "is produced by"
+//		reverse isProducedBy
+//		inverse functional
+//		asymmetric
+//		irreflexive
+//	] < mission:SpecifiedElement 
+
+	@rdfs:label "Transfers"
+	@dc:description "An [=Interface=] [=transfers=] zero or more [=TraversingElement=]s."
+	relation entity Transfers [
+		from Interface
+		to TraversingElement
+		@rdfs:label "transfers"
+		forward transfers
+		asymmetric
+		irreflexive
+	]
+
+	@rdfs:label "Transfers In"
+	@dc:description "An [=Interface=] [=transfersIn=] zero or more [=TraversingElement=]s."
+	relation entity TransfersIn [
+		from Interface
+		to TraversingElement
+		@rdfs:label "transfers in"
+		forward transfersIn
+		asymmetric
+		irreflexive
+	] < Transfers
+
+	@rdfs:label "Transfers Out"
+	@dc:description "An [=Interface=] [=transfersOut=] zero or more [=TraversingElement=]s."
+	relation entity TransfersOut [
+		from Interface
+		to TraversingElement
+		@rdfs:label "transfers out"
+		forward transfersOut
+		asymmetric
+		irreflexive
+	] < Transfers
+
+//	@rdfs:label "hasInput"
+//	@dc:description "."
+//	relation entity HasInput [
+//		from Function
+//		to Interface
+//		@rdfs:label "hasInput"
+//		forward hasInput
+//		@rdfs:label "is input of"
+//		reverse isInputOd
+//	]
+//
+//	@rdfs:label "hasOutput"
+//	@dc:description "."
+//	relation entity HasOutput [
+//		from Function
+//		to Interface
+//		@rdfs:label "hasOutput"
+//		forward hasOutput
+//		@rdfs:label "is Output of"
+//		reverse isOutputOf
+//	]
+	
+	scalar property Topic [ domain Message range xsd:string ]
+	
+//	concept Shape
+//	relation top-left [ from Shape to Point ] // used to be a structured property
+//	relation bottom-right [ from Shape to Point ] // used to be a structured property
+}

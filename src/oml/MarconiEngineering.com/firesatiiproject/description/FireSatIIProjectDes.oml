@@ -8,9 +8,10 @@ description <http://MarconiEngineering.com/firesatiiproject/description/FireSatI
     // Imports
     // ---------------------------------------------------------------------------------
 
+    uses <http://MarconiEngineering.com/firesatiiproject/vocabulary/BaseVoc#> as base
     uses <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc#> as project
-    uses <http://imce.jpl.nasa.gov/foundation/base#> as base
-    uses <http://imce.jpl.nasa.gov/foundation/mission#> as mission
+    uses <http://MarconiEngineering.com/firesatiiproject/vocabulary/ArchitectVoc#> as architecture
+    uses <http://MarconiEngineering.com/firesatiiproject/vocabulary/MissionVoc#> as mission
     uses <http://imce.jpl.nasa.gov/foundation/analysis#> as analysis
     uses <http://purl.org/dc/elements/1.1/> as dc
     uses <http://www.w3.org/2001/XMLSchema#> as xsd
@@ -198,27 +199,27 @@ description <http://MarconiEngineering.com/firesatiiproject/description/FireSatI
     // Section 6: Components, Products, and Deliverables
     // ---------------------------------------------------------------------------------
 
-    instance FireSatII_Satellite : mission:Component, project:DevelopedElement, project:RealizedElement [
+    instance FireSatII_Satellite : architecture:Component, project:DevelopedElement, project:RealizedElement [
         base:hasIdentifier "COMP-SAT"
         base:hasCanonicalName "FireSat II Satellite"
     ]
 
-    instance ThermalImagingPayload : mission:Component, project:DevelopedElement, project:SuppliedElement [
+    instance ThermalImagingPayload : architecture:Component, project:DevelopedElement, project:SuppliedElement [
         base:hasIdentifier "COMP-PAYLOAD"
         base:hasCanonicalName "Thermal Imaging Payload"
     ]
 
-    instance SolarArrayAssembly : mission:Component, project:SuppliedElement [
+    instance SolarArrayAssembly : architecture:Component, project:SuppliedElement [
         base:hasIdentifier "COMP-SOLAR"
         base:hasCanonicalName "Deployable Solar Array Assembly"
     ]
 
-    instance FlightSoftware : mission:Component, project:DevelopedElement, project:SuppliedElement [
+    instance FlightSoftware : architecture:Component, project:DevelopedElement, project:SuppliedElement [
         base:hasIdentifier "COMP-FSW"
         base:hasCanonicalName "FireSat II Flight Software"
     ]
 
-    instance GroundControlSoftware : mission:Component, project:DevelopedElement, project:SuppliedElement [
+    instance GroundControlSoftware : architecture:Component, project:DevelopedElement, project:SuppliedElement [
         base:hasIdentifier "COMP-GCS"
         base:hasCanonicalName "FireSat II Ground Control Software"
     ]
@@ -352,7 +353,7 @@ description <http://MarconiEngineering.com/firesatiiproject/description/FireSatI
     ]
     ref instance WBS_SolarArrayProcurement [ project:supplies SolarArrayAssembly ]
     ref instance WBS_FlightSoftwareDev [
-        project:realizes DevelopAttitudeControlModule;
+        project:realizes DevelopAttitudeControlModule
         project:supplies FlightSoftware
     ]
     
@@ -364,7 +365,9 @@ description <http://MarconiEngineering.com/firesatiiproject/description/FireSatI
     // --- Documentation and Deliverables ---
     ref instance Payload_ICD [ project:describes ThermalImagingPayload ]
     ref instance FSW_Architecture_Doc [ project:describes FlightSoftware ]
-    ref instance CDR_Package [ project:isPreparedBy ChiefEngineerRole; project:isApprovedBy CDR_ReviewBoardRole ]
+    ref instance CDR_Package [ project:isPreparedBy ChiefEngineerRole 
+        project:isApprovedBy CDR_ReviewBoardRole 
+        ]
     ref instance ProjectExecutionPlan_v2 [ project:revises ProjectExecutionPlan_v1 ]
     
     // --- Baselines ---

@@ -1,0 +1,403 @@
+@dc:title "IKCE Foundation: Mission"
+@dc:creator "MarconiEngineering"
+@dc:rights "Copyright 2025, MarconiEngineering.com. All rights reserved."
+@dc:description "The Mission vocabulary, part of the IKCE Foundation, defines concepts and relations for modeling missions, objectives, requirements, stakeholders, and related elements in systems engineering and project management contexts."
+vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/MissionVoc#> as mission {
+
+	extends <http://purl.org/dc/elements/1.1/> as dc
+	extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+	extends <http://www.w3.org/2001/XMLSchema#> as xsd
+	extends <http://MarconiEngineering.com/firesatiiproject/vocabulary/BaseVoc#> as base
+    extends <http://imce.jpl.nasa.gov/foundation/analysis#> as analysis
+    extends <http://MarconiEngineering.com/firesatiiproject/vocabulary/ArchitectVoc#> as architecture
+   
+
+
+	@rdfs:label "Specified Element"
+	@dc:description "[=SpecifiedElement=] is the range of [=specifies=].
+	Any concept or reified relation that [=isSpecifiedBy=] a [=Requirement=] should specialize
+	[=SpecifiedElement=]."
+	aspect SpecifiedElement
+
+	@rdfs:label "Mission"
+	@dc:description "A [=Mission=] is a [=PerformingElement=] that [=pursue=]s [=Objective=]s."
+	concept Mission < base:IdentifiedElement, SpecifiedElement, base:AggregatedElement [
+		restricts all base:aggregates to Scenario
+	]
+
+	@rdfs:label "Scenario"
+	@dc:description "scenario"
+	concept Scenario < base:IdentifiedElement, SpecifiedElement, base:AggregatedElement [
+		restricts all base:aggregates to Usecase
+		restricts all base:isAggregatedIn to Mission
+	]
+	
+	@rdfs:label "Usecase"
+	@dc:description "..."
+	concept Usecase < base:IdentifiedElement, SpecifiedElement, base:AggregatedElement [
+		restricts all base:isAggregatedIn to Scenario
+	]
+
+	@rdfs:label "Workspace"
+	@dc:description "A [=Workspace=] is a ."
+	concept Workspace < base:IdentifiedElement, architecture:PerformingElement, architecture:PresentingElement, SpecifiedElement
+
+	@rdfs:label "Authority"
+	@dc:description "An [=Authority=] is "
+	concept Authority < base:IdentifiedElement
+
+
+	@rdfs:label "Stakeholder"
+	@dc:description "An [=Stakeholder=] is a"
+	concept Stakeholder < Authority
+
+	concept User < Stakeholder
+	concept Supplier < Stakeholder
+	concept Customer < Stakeholder
+
+	@rdfs:label "Objective"
+	@dc:description "An [=Objective=] represents a specific interest that one or more stakeholders have in the successful execution of a mission."
+	concept Objective < base:AggregatedElement, base:IdentifiedElement, SpecifiedElement [
+		restricts all base:aggregates to Objective
+		restricts all base:isAggregatedIn to Objective
+	] 
+
+// TODO place holder for now until thought about more
+	concept Need < Objective
+	concept Concern < Objective
+	concept Goal
+	relation entity TracesTo [
+		from Goal 
+		to Need
+		@rdfs:label "traces to"
+		forward tracesTo
+	]
+
+	@rdfs:label "Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept Requirement < base:AggregatedElement, base:IdentifiedElement [
+		restricts all base:aggregates to Requirement
+		restricts all base:isAggregatedIn to Requirement
+	]
+	
+	@rdfs:label "Functional Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept FunctionalRequirement < Requirement
+	
+	@rdfs:label "Performance Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept PerformanceRequirement < Requirement
+	
+	@rdfs:label "Interface Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept InterfaceRequirement < Requirement
+	
+	@rdfs:label "Physical Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept PhysicalRequirement < Requirement
+
+	@rdfs:label "Operational Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept OperationalRequirement < Requirement
+		
+	@rdfs:label "Specialty Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept SpecialtyRequirement < Requirement
+
+	@rdfs:label "Non Functional Requirement"
+	@dc:description "A [=Requirement=] specifies an assertion about a [=SpecifiedElement=] that must be true for every acceptable realization of that element."
+	concept NFRequirement < base:IdentifiedElement, Requirement
+	
+	@rdfs:label "Capability"
+	@dc:description "defines an abstract service"
+	concept Capability < base:IdentifiedElement, SpecifiedElement, base:Container, base:AggregatedElement [
+		restricts all base:contains to Feature
+	]
+	
+	@rdfs:label "Feature"
+	@dc:description "."
+	concept Feature < base:IdentifiedElement, SpecifiedElement, base:ContainedElement
+	
+	@rdfs:label "Environment"
+	@dc:description "An [=Environment=] represents a set of conditions under which a [=Component=] [=performs=]
+		some [=Function=]."
+	concept Environment < base:AggregatedElement, base:IdentifiedElement [
+		restricts all base:isAggregatedIn to Environment
+		restricts all base:aggregates to Environment
+	]
+	
+//	@rdfs:label "Constraint"
+//	@dc:description "."
+//	concept Constraint < base:IdentifiedElement, SpecifiedElement
+
+	@rdfs:label "Inspection"
+	@dc:description "."
+	concept Inspection < base:IdentifiedElement
+	
+//	@rdfs:label "Fiat constraint"
+//	@dc:description "."
+//	concept fiatConstraint < Constraint
+//	
+//	@dc:description "."
+//	concept Analysis < Constraint
+
+    relation entity Represents [
+        from Stakeholder
+        to Concern
+        forward represents
+    ]
+
+	@rdfs:label "HasRational"
+	@dc:description "."
+	relation entity HasRational [
+		from Refines
+		to analysis:Constraint
+		@rdfs:label "hasRational"
+		forward harRational
+		@rdfs:label "explains"
+		reverse explains
+		asymmetric
+		irreflexive
+	]
+	
+	@rdfs:label "develops"
+	@dc:description "A [=Workspace=] [=develops=] zero or more [=Capability=]s."
+	relation entity Dedevelops [
+		from Workspace
+		to Capability
+		@rdfs:label "develops"
+		forward develops
+		@rdfs:label "is developed by"
+		reverse isDevelopedBy
+	]
+	
+	@rdfs:label "fulfills"
+	@dc:description "A "
+	relation entity Fulfills [
+		from Capability
+		to Objective
+		@rdfs:label "fulfils"
+		forward fulfils
+		@rdfs:label "is fulfilled by"
+		reverse isFulfilledBy
+	]
+	
+	@rdfs:label "Pursues"
+	@dc:description "A [=Mission=] [=pursues=] zero or more [=Objective=]s."
+	relation entity Pursues [
+		from Mission
+		to Objective
+		@rdfs:label "pursues"
+		forward pursues
+		@rdfs:label "is pursued by"
+		reverse isPursuedBy
+	]
+
+	@rdfs:label "Refines"
+	@dc:description "A [=Requirement=] [=refines=] zero or more [=Requirement=]s."
+	relation entity Refines [
+		from Requirement
+		to Requirement
+		@rdfs:label "refines"
+		forward refines
+		@rdfs:label "is refined by"
+		reverse isRefinedBy
+	]
+	
+	@rdfs:label "priority"
+	@dc:description "..."
+	scalar property hasPriority [
+		domain Requirement
+		range xsd:string
+	]
+	
+	@rdfs:label "reason"
+	@dc:description "..."
+	scalar property hasReason [
+		domain Requirement
+		range xsd:string
+	]
+	
+	@rdfs:label "status"
+	@dc:description "..."
+	scalar property hasStatus [
+		domain Requirement
+		range xsd:string
+	]
+	
+
+	@rdfs:label "Specifies"
+	@dc:description "A [=Requirement=] [=specifies=] zero or more
+	[=SpecifiedElement=]s."
+	relation entity Specifies [
+		from Requirement
+		to SpecifiedElement
+		@rdfs:label "specifies"
+		forward specifies
+		@rdfs:label "is specified by"
+		reverse isSpecifiedBy
+		functional
+	]
+
+	@rdfs:label "issues"
+	@dc:description ""
+	relation entity Issues [
+		from Authority
+		to Requirement
+		@rdfs:label "issues"
+		forward issues
+		@rdfs:label "is specified by"
+		reverse isIssuedBy
+		functional
+	]
+	
+	@rdfs:label "sponsors"
+	@dc:description ""
+	relation entity Sponsors [
+		from Authority
+		to Workspace
+		@rdfs:label "sponsors"
+		forward sponsors
+		@rdfs:label "is sponsored by"
+		reverse isSponsoredBy
+		functional
+	]
+	
+	@rdfs:label "Auth2Mission"
+	@dc:description ""
+	relation entity Auth2Mission [
+		from Authority
+		to Mission
+		@rdfs:label "sponsors"
+		forward auth2Mission
+//		@rdfs:label "is sponsored by"
+//		reverse isSponsoredBy
+//		functional
+	]
+	
+	@rdfs:label "sets"
+	@dc:description "[=sponsors=] explains why a [=Requirement=] exists and why it [=specifies=] what it does."
+	relation entity Sets [
+		from Authority
+		to Objective
+		@rdfs:label "sets"
+		forward sets
+		@rdfs:label "is sponsored by"
+		reverse isSetBy
+		inverse functional
+	]
+	
+	@rdfs:label "Requires"
+	@dc:description "."
+	relation entity Requires [
+		from Capability
+		to architecture:Interface
+		@rdfs:label "requires"
+		forward requires
+		@rdfs:label "is required by"
+		reverse isRequiredBy
+		functional
+	]
+	
+	@rdfs:label "Presents"
+	@dc:description "."
+	relation entity Presents [
+		from Capability
+		to architecture:Interface
+		@rdfs:label "presents"
+		forward presents
+		@rdfs:label "is presented by"
+		reverse isPresentedBy
+		functional
+	]
+	
+	@rdfs:label "Realises"
+	@dc:description "."
+	relation entity Realises [
+		from architecture:Function
+		to Feature
+		@rdfs:label "realises"
+		forward realises
+		@rdfs:label "is realised by"
+		reverse isRealisedBy
+		functional
+	]
+	
+//	@rdfs:label "Capability2feature"
+//	@dc:description "."
+//	relation entity Capability2feature [
+//		from Capability
+//		to Feature
+//		@rdfs:label "constrains"
+//		forward cap2feature
+//		@rdfs:label "is constrained by"
+//		reverse feature2cap
+//	]
+	
+	@rdfs:label "ParticipatesIn"
+	@dc:description "."
+	relation entity ParticipatesIn [
+		from Stakeholder
+		to Usecase
+		@rdfs:label "participatesIn"
+		forward participatesIn
+		@rdfs:label "involves"
+		reverse involves
+		functional
+	]
+	
+	@rdfs:label "Assess"
+	@dc:description "."
+	relation entity Assess [
+		from Inspection
+		to analysis:Constraint
+		@rdfs:label "Assess"
+		forward assesses
+		@rdfs:label "is Assessed By"
+		reverse isAssessedBy
+		functional
+	]
+	
+	@rdfs:label "Verifies"
+	@dc:description "."
+	relation entity Verifies [
+		from Inspection
+		to Requirement
+		@rdfs:label "verify"
+		forward verifies
+		@rdfs:label "is Verified By"
+		reverse isVerifiedBy
+		functional
+	]
+	
+	@rdfs:label "MoE"
+	@dc:description ""
+	scalar property MoE [ domain Feature range xsd:string ]
+	
+//	@rdfs:label "Destination"
+//	@dc:description ""
+//	scalar property Destination [ domain Function range xsd:string ]
+//	
+//	@rdfs:label "Pre-Condition"
+//	@dc:description ""
+//	scalar property Pre-Condition [ domain Function range xsd:string ]
+//	
+//	@rdfs:label "Post-Condition"
+//	@dc:description ""
+//	scalar property Post-Condition [ domain Function range xsd:string ]
+	
+	
+	//ref relation entity base:Contains < SpecifiedElement
+
+	//ref concept architecture:Component < SpecifiedElement
+
+	//ref relation entity architecture:Performs < SpecifiedElement
+
+	//ref relation entity architecture:Presents < SpecifiedElement
+
+	//ref relation entity architecture:Produces < SpecifiedElement
+
+	//ref relation entity architecture:TransfersOut < SpecifiedElement
+
+	//ref relation entity architecture:TransfersIn < SpecifiedElement
+}

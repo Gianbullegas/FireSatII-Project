@@ -11,8 +11,9 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
     extends <http://purl.org/dc/elements/1.1/> as dc
     extends <http://www.w3.org/2001/XMLSchema#> as xsd
     extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
-    extends <http://imce.jpl.nasa.gov/foundation/base#> as base
-    extends <http://imce.jpl.nasa.gov/foundation/mission#> as mission
+    extends <http://MarconiEngineering.com/firesatiiproject/vocabulary/ArchitectVoc#> as architecture
+    extends <http://MarconiEngineering.com/firesatiiproject/vocabulary/MissionVoc#> as mission
+    extends <http://MarconiEngineering.com/firesatiiproject/vocabulary/BaseVoc#> as base
     extends <http://imce.jpl.nasa.gov/foundation/analysis#> as analysis
 
     // ---------------------------------------------------------------------------------
@@ -71,7 +72,7 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
     concept Process < base:IdentifiedElement, AssignedElement, RealizedElement
 
     @rdfs:label "Product"
-    concept Product < Deliverable, base:AggregatedElement, base:IdentifiedElement, DevelopedElement, SuppliedElement, BoundElement [
+    concept Product < Deliverable, base:AggregatedElement, base:IdentifiedElement, DevelopedElement, SuppliedElement, BoundElement, AssignedElement, RealizedElement [
         restricts all base:aggregates to Product
         restricts all base:isAggregatedIn to Product
     ]
@@ -94,7 +95,7 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
     @rdfs:label "Work Package"
     concept WorkPackage < base:Package, Authority, RealizedElement [
         restricts all authorizes to WorkPackage
-        restricts all supplies to mission:Component
+        restricts all supplies to architecture:Component
     ]
 
     @rdfs:label "Risk"
@@ -108,7 +109,8 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
 
     @rdfs:label "Baseline"
     concept Baseline < base:AggregatedElement [
-        restricts all base:aggregates to Product, mission:Component
+        restricts all base:aggregates to Product
+        restricts all base:aggregates to architecture:Component
     ]
 
     @rdfs:label "Activity"
@@ -140,7 +142,7 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
         from Person
         to Organization
         forward belongsTo
-        reverse isMemberOf
+        reverse hasMember
     ]
 
     relation entity Binds [
@@ -163,7 +165,7 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
         from Role
         to Role
         forward delegatesTo
-        reverse isDelegateOf
+        reverse isDelegatedBy
         inverse functional asymmetric irreflexive
     ]
 
@@ -211,7 +213,7 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
         from Person
         to Role
         forward hasRole
-        reverse isRoleOf
+        reverse isFilledBy
         inverse functional asymmetric irreflexive
     ]
 
@@ -271,7 +273,7 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
         asymmetric irreflexive
     ]
 
-    relation entity Receives < HasAssignment [
+    relation entity Receives [
         from InterchangePoint
         to Deliverable
         forward receives
@@ -290,7 +292,7 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
     @rdfs:label "Affects"
     relation entity Affects [
         from Risk
-        to WorkPackage, mission:Component, Process, Deliverable
+        to WorkPackage, architecture:Component, Process, Deliverable
         forward affects
         reverse isAffectedBy
         asymmetric irreflexive
@@ -366,9 +368,9 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
     // Cross-Vocabulary References
     // ---------------------------------------------------------------------------------
 
-    ref concept mission:Component < DevelopedElement, RealizedElement, SuppliedElement
-    ref concept mission:Function < RealizedElement
-    ref concept mission:Interface < DevelopedElement, RealizedElement
-    ref concept mission:Junction < DevelopedElement, RealizedElement
+    ref concept architecture:Component < DevelopedElement, RealizedElement, SuppliedElement
+    ref concept architecture:Function < RealizedElement
+    ref concept architecture:Interface < DevelopedElement, RealizedElement
+    ref concept architecture:Junction < DevelopedElement, RealizedElement
     ref concept mission:Mission < RealizedElement, SuppliedElement
 }
