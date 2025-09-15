@@ -122,13 +122,13 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
     // Relation Entities
     // ---------------------------------------------------------------------------------
 
-    relation entity Approves < HasAssignment [
+    relation entity Approves [
         from Role
         to Product
         forward approves
         reverse isApprovedBy
         asymmetric irreflexive
-    ] 
+    ] < HasAssignment
 
     relation entity Authorizes [
         from Authority
@@ -153,13 +153,13 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
         asymmetric irreflexive
     ]
 
-    relation entity Concurs < HasAssignment [
+    relation entity Concurs [
         from Role
         to Product
         forward concurs
         reverse isConcurredBy
         asymmetric irreflexive
-    ] 
+    ] < HasAssignment
 
     relation entity DelegatesTo [
         from Role
@@ -249,13 +249,13 @@ vocabulary <http://MarconiEngineering.com/firesatiiproject/vocabulary/ProjectVoc
         inverse functional asymmetric irreflexive
     ]
 
-    relation entity Prepares < HasAssignment [
+    relation entity Prepares [
         from Role
         to Product
         forward prepares
         reverse isPreparedBy
         asymmetric irreflexive
-    ] 
+    ] < HasAssignment 
 
     relation entity Produces [
         from Authority
